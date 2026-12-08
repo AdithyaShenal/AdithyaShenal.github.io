@@ -16,9 +16,6 @@ const techCategories = [
     accent: "blue",
     skills: [
       { iconName: "nodedotjs", techName: "Node.js" },
-      { iconName: "nestjs", techName: "Nest.js" },
-      { iconName: "go", techName: "Go" },
-      { iconName: "django", techName: "Django" },
       { iconName: "spring", techName: "Spring" },
       { iconName: "springboot", techName: "Spring Boot" },
       { iconName: "express/black/white", techName: "Express" },
@@ -60,7 +57,6 @@ const techCategories = [
       { iconName: "docker", techName: "Docker" },
       { iconName: "kubernetes", techName: "Kubernetes" },
       { iconName: "googlecloud", techName: "Google Cloud" },
-      { iconName: "keycloak", techName: "Keycloak" },
       { iconName: "nginx", techName: "Nginx" },
       { iconName: "digitalocean", techName: "Digital Ocean" },
     ],
