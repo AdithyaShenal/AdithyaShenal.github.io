@@ -9,7 +9,7 @@ const educationData = [
     degree: "Bachelor of Computer Science (Undergraduate)",
     stream: "Computer Science",
     location: "Matara, Sri Lanka",
-    highlight: "Current GPA of 3.91 / 4.00",
+    highlight: "Current GPA of 3.89 / 4.00",
     tags: ["Data Structures - A", "OOP - A", "DBMS - A"],
     accent: "text-blue-400",
     glowColor: "bg-blue-500/10",

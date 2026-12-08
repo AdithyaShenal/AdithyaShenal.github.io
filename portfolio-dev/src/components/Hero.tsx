@@ -58,30 +58,8 @@ const Hero = () => {
               Full-stack engineer specializing in software architecture and
               system design. Working in a production microservices environment
               on GCP and Kubernetes at Codimite, and finishing a Computer
-              Science degree (GPA 3.91/4.00) at the University of Ruhuna.
+              Science degree (GPA 3.89/4.00) at the University of Ruhuna.
             </p>
-
-            {/* ── key numbers ── */}
-            <ul
-              className="grid grid-cols-3 gap-3 max-w-md"
-              style={{ animation: "fadeInUp 0.7s ease 0.35s both" }}
-            >
-              {[
-                ["1,000+", "employees tracked by a feature I built"],
-                ["50%", "less DB load via Redis caching"],
-                ["100+", "pages migrated to Next.js 16"],
-              ].map(([n, l]) => (
-                <li
-                  key={n}
-                  className="border-l-2 border-blue-500/50 pl-3 leading-tight"
-                >
-                  <span className="block text-xl font-bold text-blue-500">
-                    {n}
-                  </span>
-                  <span className="text-xs text-base-content/70">{l}</span>
-                </li>
-              ))}
-            </ul>
 
             {/* ── CTA buttons ── */}
             <div
