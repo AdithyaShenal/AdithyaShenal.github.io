@@ -27,7 +27,7 @@ const ProjectsSection = () => (
       {/* ─── DIVIDER ─── */}
       <div className="flex items-center gap-4 my-14 max-w-2xl mx-auto">
         <div className="flex-1 h-px bg-linear-to-r from-transparent to-white/15" />
-        <span className="text-gray-600 text-xs tracking-widest uppercase font-semibold">
+        <span className="text-base-content/60 text-xs tracking-widest uppercase font-semibold">
           More Work
         </span>
         <div className="flex-1 h-px bg-linear-to-l from-transparent to-white/15" />
@@ -39,7 +39,7 @@ const ProjectsSection = () => (
       {/* ─── DIVIDER ─── */}
       <div className="flex items-center gap-4 my-14 max-w-2xl mx-auto">
         <div className="flex-1 h-px bg-linear-to-r from-transparent to-white/15" />
-        <span className="text-gray-600 text-xs tracking-widest uppercase font-semibold">
+        <span className="text-base-content/60 text-xs tracking-widest uppercase font-semibold">
           More Work
         </span>
         <div className="flex-1 h-px bg-linear-to-l from-transparent to-white/15" />

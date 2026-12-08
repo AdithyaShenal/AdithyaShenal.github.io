@@ -5,9 +5,9 @@ import {
   Linkedin,
   Github,
   ArrowUpRight,
-  Instagram,
   Send,
 } from "lucide-react";
+import { useState } from "react";
 import SectionHeading from "./SectionHeading";
 import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
@@ -52,15 +52,16 @@ const socialLinks = [
     href: "https://github.com/AdithyaShenal",
     textColor: "text-base-content",
   },
-  { icon: Instagram, label: "Instagram", href: "#", textColor: "text-red-700" },
 ];
 
 const ContactSection = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { isSubmitting },
   } = useForm<MailFormData>();
+  const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
 
   const submitHandler = async (data: MailFormData) => {
     const time = new Date().toLocaleString();
@@ -79,8 +80,11 @@ const ContactSection = () => {
       );
 
       console.log("Email sent:", result.text);
+      setStatus("sent");
+      reset();
     } catch (error) {
       console.error("Email error:", error);
+      setStatus("error");
     }
   };
 
@@ -123,7 +127,7 @@ const ContactSection = () => {
                           rounded-lg 
                           bg-base-300/60 
                           border 
-                          border-white/8 
+                          border-base-content/8 
                           flex 
                           items-center 
                           justify-center 
@@ -146,7 +150,7 @@ const ContactSection = () => {
                       </div>
 
                       {item.href && (
-                        <ArrowUpRight className="size-3.5 text-gray-600 ml-auto mt-1 opacity-0 group-hover/row:opacity-100 group-hover/row:text-blue-400 transition-all duration-200" />
+                        <ArrowUpRight className="size-3.5 text-base-content/60 ml-auto mt-1 opacity-0 group-hover/row:opacity-100 group-hover/row:text-blue-400 transition-all duration-200" />
                       )}
                     </div>
                   );
@@ -183,7 +187,7 @@ const ContactSection = () => {
                         bg-base-300/50 
                         border 
                         ${s.textColor}
-                        border-white/10 
+                        border-base-content/10 
                         hover:border-blue-500/30 
                         hover:bg-blue-500/10 
                         font-semibold 
@@ -211,25 +215,21 @@ const ContactSection = () => {
                   </h3>
                 </div>
 
-                {/* ── success banner ── */}
-                {/* {sent && (
-                  <div className="flex items-center gap-2.5 bg-green-500/10 border border-green-500/25 rounded-lg px-4 py-2.5">
-                    <svg
-                      className="size-4 text-green-400 shrink-0"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <p className="text-xs text-green-400 font-semibold">
-                      Message sent successfully! I'll get back to you soon.
-                    </p>
+                {/* ── status banner ── */}
+                {status !== "idle" && (
+                  <div
+                    role="status"
+                    className={`rounded-lg px-4 py-2.5 text-xs font-semibold border ${
+                      status === "sent"
+                        ? "bg-green-500/10 border-green-500/25 text-green-600"
+                        : "bg-red-500/10 border-red-500/25 text-red-600"
+                    }`}
+                  >
+                    {status === "sent"
+                      ? "Message sent successfully! I'll get back to you soon."
+                      : "Something went wrong. Please try again or email me directly."}
                   </div>
-                )} */}
+                )}
 
                 {/* ── form ── */}
                 <form
@@ -238,17 +238,18 @@ const ContactSection = () => {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                      <label htmlFor="f-senderName" className="text-xs text-base-content/60 font-semibold uppercase tracking-wide">
                         Name
                       </label>
                       <input
+                        id="f-senderName"
                         {...register("senderName")}
                         type="text"
                         placeholder="Adithya Shenal"
                         required
                         className="
-                            w-full bg-base-300/50 border border-white/10
-                            text-sm text-gray-200 placeholder-base-content/30
+                            w-full bg-base-300/50 border border-base-content/10
+                            text-sm text-base-content placeholder-base-content/30
                             rounded-lg px-3.5 py-2.5
                             focus:outline-none focus:border-blue-500/40 focus:bg-base-300/70
                             transition-colors duration-200
@@ -257,17 +258,18 @@ const ContactSection = () => {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                      <label htmlFor="f-senderEmail" className="text-xs text-base-content/60 font-semibold uppercase tracking-wide">
                         Email
                       </label>
                       <input
+                        id="f-senderEmail"
                         {...register("senderEmail")}
                         type="email"
                         placeholder="example@gmail.com"
                         required
                         className="
-                            w-full bg-base-300/50 border border-white/10
-                            text-sm text-gray-200 placeholder-base-content/30
+                            w-full bg-base-300/50 border border-base-content/10
+                            text-sm text-base-content placeholder-base-content/30
                             rounded-lg px-3.5 py-2.5
                             focus:outline-none focus:border-blue-500/40 focus:bg-base-300/70
                             transition-colors duration-200
@@ -278,16 +280,17 @@ const ContactSection = () => {
 
                   {/* message */}
                   <div className="flex flex-col gap-1.5 flex-1">
-                    <label className="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                    <label htmlFor="f-text" className="text-xs text-base-content/60 font-semibold uppercase tracking-wide">
                       Message
                     </label>
                     <textarea
-                      {...register("text")}
+                      id="f-text"
+                        {...register("text")}
                       placeholder="Tell me about your project or idea..."
                       required
                       rows={3}
                       className="
-                        w-full flex-1 bg-base-300/50 border border-white/10
+                        w-full flex-1 bg-base-300/50 border border-base-content/10
                         text-sm text-base-content/80 placeholder-base-content/30
                         rounded-lg px-3.5 py-2.5 resize-none
                         focus:outline-none focus:border-blue-500/40 focus:bg-base-300/70

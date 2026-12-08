@@ -16,6 +16,9 @@ const techCategories = [
     accent: "blue",
     skills: [
       { iconName: "nodedotjs", techName: "Node.js" },
+      { iconName: "nestjs", techName: "Nest.js" },
+      { iconName: "go", techName: "Go" },
+      { iconName: "django", techName: "Django" },
       { iconName: "spring", techName: "Spring" },
       { iconName: "springboot", techName: "Spring Boot" },
       { iconName: "express/black/white", techName: "Express" },
@@ -39,6 +42,7 @@ const techCategories = [
     accent: "blue",
     skills: [
       { iconName: "react", techName: "React" },
+      { iconName: "nextdotjs/black/white", techName: "Next.js" },
       { iconName: "vite", techName: "Vite" },
       { iconName: "typescript", techName: "TypeScript" },
       { iconName: "javascript", techName: "JavaScript" },
@@ -55,6 +59,8 @@ const techCategories = [
     skills: [
       { iconName: "docker", techName: "Docker" },
       { iconName: "kubernetes", techName: "Kubernetes" },
+      { iconName: "googlecloud", techName: "Google Cloud" },
+      { iconName: "keycloak", techName: "Keycloak" },
       { iconName: "nginx", techName: "Nginx" },
       { iconName: "digitalocean", techName: "Digital Ocean" },
     ],
@@ -82,7 +88,7 @@ const techCategories = [
 
 const TechStackSection = () => {
   return (
-    <section className="bg-base-200 py-16 px-4 relative overflow-hidden">
+    <section id="tech" className="bg-base-200 py-16 px-4 relative overflow-hidden">
       {/* ─── AMBIENT BACKGROUND GLOW ─── */}
 
       <div className="relative z-10 mx-auto w-full max-w-6xl font-inter">
@@ -119,7 +125,7 @@ const TechStackSection = () => {
                     </h3>
 
                     {/* skill count badge */}
-                    <span className="ml-auto text-xs text-gray-500 font-semibold bg-base-300/60 border border-white/8 px-2 py-0.5 rounded-full">
+                    <span className="ml-auto text-xs text-base-content/60 font-semibold bg-base-300/60 border border-base-content/8 px-2 py-0.5 rounded-full">
                       {category.skills.length}
                     </span>
                   </div>
@@ -142,7 +148,7 @@ const TechStackSection = () => {
 
         {/* ─── OPTIONAL: PROFICIENCY NOTE ─── */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed font-inter">
+          <p className="text-sm text-base-content/60 max-w-2xl mx-auto leading-relaxed font-inter">
             Actively learning and expanding this toolkit — always exploring new
             technologies to solve problems more effectively.
           </p>

@@ -2,7 +2,7 @@ import { MoveUp } from "lucide-react";
 import SmallTechIcons from "./SmallTechIcons";
 import RepoButton from "./buttons/RepoButton";
 import { useState } from "react";
-import heroImage from "../assets/lumina_bg.png";
+import heroImage from "../assets/lumina_bg.webp";
 
 const Project_3 = () => {
   const [readMore, setReadMore] = useState<boolean>(false);
@@ -36,7 +36,7 @@ const Project_3 = () => {
           <span className="size-1.5 rounded-full bg-blue-400 animate-pulse" />
           Featured Project - 3
         </span>
-        <span className="text-xs text-gray-500 bg-base-300/80 border border-white/10 px-3 py-1 rounded-full font-extrabold">
+        <span className="text-xs text-base-content/60 bg-base-300/80 border border-base-content/10 px-3 py-1 rounded-full font-extrabold">
           Personal Project
         </span>
       </div>
@@ -52,7 +52,7 @@ const Project_3 = () => {
             <div className="relative group overflow-hidden rounded-tl-2xl rounded-bl-none lg:rounded-bl-2xl rounded-tr-2xl lg:rounded-tr-none h-full min-h-80">
               <img
                 src={heroImage}
-                alt="Milk Flow Project"
+                alt="Lumina image sharing platform preview"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {/* dark gradient overlay at bottom */}

@@ -1,5 +1,5 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import heroImage from "../assets/Profile Photo.jpeg";
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import heroImage from "../assets/profile.webp";
 
 const Hero = () => {
   const socials = [
@@ -24,8 +24,8 @@ const Hero = () => {
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(currentColor 1px, transparent 1px),
+                            linear-gradient(90deg, currentColor 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
         }}
       />
@@ -38,7 +38,7 @@ const Hero = () => {
 
             {/* ── name + role ── */}
             <div style={{ animation: "fadeInUp 0.7s ease 0.1s both" }}>
-              <p className="text-sm uppercase tracking-widest text-gray-500 font-semibold mb-1.5">
+              <p className="text-sm uppercase tracking-widest text-base-content/60 font-semibold mb-1.5">
                 Hi, I'm
               </p>
               <h1 className="text-3xl sm:text-3xl lg:text-3xl font-bold tracking-tighter leading-tight">
@@ -46,7 +46,7 @@ const Hero = () => {
               </h1>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-tight">
                 <span className="text-blue-500">Software Engineer</span>
-                {/* <span className="text-gray-600"> Intern</span> */}
+                {/* <span className="text-base-content/60"> Intern</span> */}
               </h2>
             </div>
 
@@ -55,11 +55,33 @@ const Hero = () => {
               className="text-lg text-base-content leading-relaxed max-w-md font-inter"
               style={{ animation: "fadeInUp 0.7s ease 0.25s both" }}
             >
-              Software engineer with interests spanning full-stack development,
-              distributed systems, and infrastructure. Focused on clean system
-              design, reliability, and turning complex problems into
-              maintainable software solutions.
+              Full-stack engineer specializing in software architecture and
+              system design. Working in a production microservices environment
+              on GCP and Kubernetes at Codimite, and finishing a Computer
+              Science degree (GPA 3.91/4.00) at the University of Ruhuna.
             </p>
+
+            {/* ── key numbers ── */}
+            <ul
+              className="grid grid-cols-3 gap-3 max-w-md"
+              style={{ animation: "fadeInUp 0.7s ease 0.35s both" }}
+            >
+              {[
+                ["1,000+", "employees tracked by a feature I built"],
+                ["50%", "less DB load via Redis caching"],
+                ["100+", "pages migrated to Next.js 16"],
+              ].map(([n, l]) => (
+                <li
+                  key={n}
+                  className="border-l-2 border-blue-500/50 pl-3 leading-tight"
+                >
+                  <span className="block text-xl font-bold text-blue-500">
+                    {n}
+                  </span>
+                  <span className="text-xs text-base-content/70">{l}</span>
+                </li>
+              ))}
+            </ul>
 
             {/* ── CTA buttons ── */}
             <div
@@ -99,8 +121,8 @@ const Hero = () => {
                   gap-2 
                   bg-base-300 
                   border 
-                  border-white/12 
-                  hover:border-white/25 
+                  border-base-content/12 
+                  hover:border-base-content/25 
                   text-sm 
                   font-semibold 
                   px-5 
@@ -111,6 +133,15 @@ const Hero = () => {
                   hover:-translate-y-0.5"
               >
                 Contact Me
+              </a>
+
+              <a
+                href="./Adithya_Welivitage_CV.pdf"
+                download
+                className="inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full border border-blue-500/40 text-blue-500 hover:bg-blue-500/10 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Download className="size-4" />
+                Download CV
               </a>
             </div>
 
@@ -126,7 +157,7 @@ const Hero = () => {
                     key={s.label}
                     href={s.href}
                     aria-label={s.label}
-                    className="size-9 rounded-full bg-base-300/50 border border-white/10 hover:border-blue-500/35 hover:bg-blue-500/10 flex items-center justify-center text-gray-400 hover:text-blue-400 transition-all duration-200 hover:-translate-y-0.5"
+                    className="size-9 rounded-full bg-base-300/50 border border-base-content/10 hover:border-blue-500/35 hover:bg-blue-500/10 flex items-center justify-center text-base-content/60 hover:text-blue-400 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -136,7 +167,7 @@ const Hero = () => {
               {/* divider dot */}
               <span className="size-1 rounded-full bg-white/15 mx-1" />
 
-              <span className="text-sm text-gray-600 font-medium">
+              <span className="text-sm text-base-content/60 font-medium">
                 Sri Lanka
               </span>
             </div>
@@ -152,7 +183,7 @@ const Hero = () => {
               <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-blue-500/15 via-transparent to-blue-500/5 blur-xl z-0 scale-105" />
 
               {/* image frame */}
-              <div className="relative z-10 group rounded-2xl overflow-hidden border border-white/10 shadow-xl shadow-black/30 bg-base-300/40">
+              <div className="relative z-10 group rounded-2xl overflow-hidden border border-base-content/10 shadow-xl shadow-black/30 bg-base-300/40">
                 <img
                   src={heroImage}
                   alt="Adithya Shenal"

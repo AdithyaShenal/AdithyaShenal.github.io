@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adithyawelivitage.cv/sitemap.xml

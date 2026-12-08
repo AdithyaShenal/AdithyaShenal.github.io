@@ -6,7 +6,7 @@ const Footer = () => {
     <>
       <footer className="footer sm:footer-horizontal bg-base-100 text-base-content p-10 border-t border-black/10">
         <aside className="flex flex-col">
-          <p className="ml-3 font-semibold">This webiste developed using</p>
+          <p className="ml-3 font-semibold">This website was built using</p>
           <div>
             <SmallTechIcons iconName="react" techName="React 19" />
             <SmallTechIcons iconName="daisyui" techName="Daisy UI" />
@@ -15,7 +15,7 @@ const Footer = () => {
           </div>
         </aside>
 
-        <div className="animate-bounce">
+        <div className="motion-safe:animate-bounce">
           <a
             href="#hero"
             className="text-blue-500 

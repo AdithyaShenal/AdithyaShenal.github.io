@@ -1,9 +1,30 @@
+import { useEffect, useState } from "react";
+
+const getInitial = () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+};
+
 const ThemeController = () => {
+  const [theme, setTheme] = useState(getInitial);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
     <>
-      <label className="swap swap-rotate ">
+      <label className="swap swap-rotate" aria-label="Toggle light/dark theme">
         {/* this hidden checkbox controls the state */}
-        <input type="checkbox" className="theme-controller" value="light" />
+        <input
+          type="checkbox"
+          checked={theme === "light"}
+          onChange={(e) => setTheme(e.target.checked ? "light" : "dark")}
+        />
 
         {/* sun icon */}
         <svg

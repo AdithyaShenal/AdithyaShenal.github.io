@@ -2,14 +2,14 @@ import { GraduationCap, BookOpen, Award } from "lucide-react";
 
 const educationData = [
   {
-    era: "2022 – Present",
+    era: "2023 – Present",
     phase: "Undergraduate",
     icon: GraduationCap,
     institution: "University of Ruhuna Sri Lanka",
     degree: "Bachelor of Computer Science (Undergraduate)",
     stream: "Computer Science",
     location: "Matara, Sri Lanka",
-    highlight: "Passed with higher GPA of 3.91",
+    highlight: "Current GPA of 3.91 / 4.00",
     tags: ["Data Structures - A", "OOP - A", "DBMS - A"],
     accent: "text-blue-400",
     glowColor: "bg-blue-500/10",
@@ -41,7 +41,7 @@ const educationData = [
     pillText: "text-blue-400",
   },
   {
-    era: "2017 – 2020",
+    era: "2021",
     phase: "G.C.E A/L",
     icon: BookOpen,
     institution: "G.C.E Advanced Level (A/L)",
@@ -50,14 +50,14 @@ const educationData = [
     location: "Gampaha, Sri Lanka",
     highlight: "Z-Score: 1.3905",
     tags: ["Combined Mathematics - B", "I.C.T - B", "Physics - C"],
-    accent: "text-gray-400",
+    accent: "text-base-content/60",
     glowColor: "bg-gray-500/8",
     borderColor: "border-gray-500/20",
     dotColor: "bg-gray-400",
     dotGlow: "shadow-gray-500/30",
     pillBg: "bg-gray-500/10",
     pillBorder: "border-gray-500/25",
-    pillText: "text-gray-400",
+    pillText: "text-base-content/60",
   },
 ];
 
@@ -123,7 +123,7 @@ const EducationSection = () => {
                       className={`
                         relative group bg-base-200/60 border ${edu.borderColor}
                         rounded-xl overflow-hidden transition-all duration-300
-                        hover:border-white/20 hover:shadow-md hover:shadow-black/20
+                        hover:border-base-content/20 hover:shadow-md hover:shadow-black/10
                       `}
                     >
                       <div className="relative z-10 p-5">

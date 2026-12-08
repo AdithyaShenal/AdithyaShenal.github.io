@@ -3,7 +3,7 @@ import SmallTechIcons from "./SmallTechIcons";
 import RepoButton from "./buttons/RepoButton";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import heroImage from "../assets/zephyr_bg.png";
+import heroImage from "../assets/zephyr_bg.webp";
 
 const Project_2 = () => {
   const [readMore, setReadMore] = useState<boolean>(false);
@@ -38,7 +38,7 @@ const Project_2 = () => {
           <span className="size-1.5 rounded-full bg-blue-400 animate-pulse" />
           Featured Project - 2
         </span>
-        <span className="text-xs text-gray-500 bg-base-300/80 border border-white/10 px-3 py-1 rounded-full font-extrabold">
+        <span className="text-xs text-base-content/60 bg-base-300/80 border border-base-content/10 px-3 py-1 rounded-full font-extrabold">
           Personal Project
         </span>
       </div>
@@ -54,7 +54,7 @@ const Project_2 = () => {
             <div className="relative group overflow-hidden rounded-tl-2xl rounded-bl-none lg:rounded-bl-2xl rounded-tr-2xl lg:rounded-tr-none h-full min-h-80">
               <img
                 src={heroImage}
-                alt="Milk Flow Project"
+                alt="Zephyr chat application preview"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {/* dark gradient overlay at bottom */}
